@@ -1,0 +1,16 @@
+{
+  "name": "ai-for-gigging-musicians-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A plain-English AI manual and template pack for local cover-band and wedding musicians who handle booking, promo, contracts, rehearsals, and setlists alone.",
+  "scripts": {
+    "build": "node scripts/build-site.js",
+    "test": "node scripts/build-site.js && node --test",
+    "serve": "python3 -m http.server 8000 --directory site"
+  },
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "engines": {
+    "node": ">=18"
+  }
+}
