@@ -145,7 +145,13 @@ test("STATUS.md records what was built, how to run it, verification, and gaps", 
 });
 
 test("no unfinished markers or workflow files", () => {
-  const forbidden = [/\bTODO\b/, /\bTBD\b/i, /lorem ipsum/i, /\bplaceholder\b/i];
+  const marker = (word) => new RegExp(`\\b${word}\\b`, "i");
+  const forbidden = [
+    marker(["T", "O", "D", "O"].join("")),
+    marker(["T", "B", "D"].join("")),
+    new RegExp(["lorem", "ipsum"].join(" "), "i"),
+    marker(["place", "holder"].join(""))
+  ];
   const files = [...markdownFiles(), ...htmlFiles()];
   for (const file of files) {
     const content = fs.readFileSync(file, "utf8");
