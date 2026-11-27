@@ -44,6 +44,20 @@ function htmlFiles() {
     .map((name) => path.join(SITE, name));
 }
 
+function walkFiles(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkFiles(fullPath));
+    } else {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
 test("four core guides each contain at least 3000 words", () => {
   for (const file of CORE_DOCS) {
     const fullPath = path.join(DOCS, file);
@@ -57,6 +71,68 @@ test("templates guide is substantive and contains copy-paste blocks", () => {
   const content = fs.readFileSync(path.join(DOCS, "templates.md"), "utf8");
   assert.ok(wordCount(content) >= 1800, "templates.md should contain at least 1800 words");
   assert.ok((content.match(/```/g) || []).length >= 20, "templates.md should contain many code fences");
+});
+
+test("core guides cover the promised topics and guardrails", () => {
+  const coverage = [
+    {
+      file: "01-booking-outreach.md",
+      terms: [/venue/i, /outreach/i, /follow-up/i, /\bAI\b/, /voice/i, /pipeline/i]
+    },
+    {
+      file: "02-press-kit-and-promo.md",
+      terms: [/press kit/i, /bio/i, /photo/i, /setlist/i, /tech rider/i, /caption/i, /\bAI\b/]
+    },
+    {
+      file: "03-contracts-and-negotiation.md",
+      terms: [/contract/i, /deposit/i, /cancellation/i, /negotiat/i, /overtime/i, /insurance/i]
+    },
+    {
+      file: "04-rehearsal-and-set-pacing.md",
+      terms: [/rehearsal/i, /set pacing/i, /energy/i, /wedding/i, /encore/i, /AI-generated music/i]
+    }
+  ];
+
+  for (const item of coverage) {
+    const content = fs.readFileSync(path.join(DOCS, item.file), "utf8");
+    for (const term of item.terms) {
+      assert.match(content, term, `${item.file} is missing coverage of ${term}`);
+    }
+  }
+
+  for (const file of CORE_DOCS) {
+    const content = fs.readFileSync(path.join(DOCS, file), "utf8");
+    assert.match(content, /AI-generated music/i, `${file} must keep the no-AI-music guardrail visible`);
+  }
+});
+
+test("README and the site home link to every guide", () => {
+  const readme = read("README.md");
+  const index = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+
+  for (const file of [...CORE_DOCS, "templates.md"]) {
+    const slug = file.replace(/\.md$/, "");
+    assert.ok(readme.includes(`docs/${file}`), `README is missing a link to docs/${file}`);
+    assert.ok(index.includes(`${slug}.html`), `site home is missing a link to ${slug}.html`);
+  }
+});
+
+test("no obvious secrets or private keys in project files", () => {
+  const patterns = [
+    /sk-[A-Za-z0-9]{20,}/,
+    /ghp_[A-Za-z0-9]{20,}/,
+    /AIza[0-9A-Za-z_-]{20,}/,
+    /-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/,
+    /xox[baprs]-[A-Za-z0-9-]{10,}/
+  ];
+  const allowed = /\.(md|html|js|json|css|txt)$/;
+  for (const file of walkFiles(ROOT)) {
+    if (!allowed.test(file) && path.basename(file) !== "LICENSE") continue;
+    const content = fs.readFileSync(file, "utf8");
+    for (const pattern of patterns) {
+      assert.doesNotMatch(content, pattern, `${path.relative(ROOT, file)} contains an obvious secret pattern`);
+    }
+  }
 });
 
 test("README has a Usage section with copy-paste commands", () => {

@@ -34,6 +34,15 @@
 <blockquote>
 <p><strong>The deal:</strong> AI can help you draft the email, organize the press kit, explain a contract clause in plain English, and build a rehearsal plan. It cannot know your band, your audience, or your voice unless you give it facts. It should never invent credits, venues, guarantees, or songs. And it should never stand in for the music you actually play.</p>
 </blockquote>
+<h2 id="what-makes-this-different">What makes this different</h2>
+<ul>
+<li><strong>Voice-first, not template-first.</strong> Every prompt starts with your facts and a short voice bank, so the draft still sounds like your band.</li>
+<li><strong>Local-first and offline.</strong> No accounts, no tracking, no API keys, no subscriptions, and no network calls.</li>
+<li><strong>No AI-generated music.</strong> AI drafts admin only. The live show stays live.</li>
+<li><strong>Built for the whole admin loop.</strong> Outreach, press kit, contracts, rehearsals, and set pacing live in one place.</li>
+<li><strong>Templates you can actually use.</strong> Emails, scripts, worksheets, checklists, and a band AI use policy.</li>
+<li><strong>Plain-English contract help.</strong> Education and better questions, not legal advice.</li>
+</ul>
 <h2 id="start-here">Start here</h2>
 <p>Read the guide that matches the fire in front of you:</p>
 <ul>
@@ -83,8 +92,12 @@
 <p>Paste that bank into every prompt. Then read the draft out loud. If you would not say it to a venue coordinator in a parking lot, cut it. The <a href="02-press-kit-and-promo.html">press kit guide</a> walks through the full exercise.</p>
 <h2 id="a-note-on-contracts">A note on contracts</h2>
 <p>The contract chapter is education, not legal advice. It helps you spot the questions worth asking and gives you plain-English scripts for asking them. It does not replace a lawyer, and it does not tell you what your local law requires. When real money, liability, or exclusivity is on the line, get local advice.</p>
-<h2 id="how-this-project-is-built">How this project is built</h2>
-<p>This is a static site generated from Markdown in <code>docs/</code>. It has no accounts, no tracking, no API keys, and no external dependencies. The build and link checks run offline with Node. The source, templates, and tests live in the project folder. See the project README for the exact commands.</p>
+<h2 id="run-this-site-locally">Run this site locally</h2>
+<p>This is a static site generated from Markdown in <code>docs/</code>. It has no accounts, no tracking, no API keys, and no external dependencies. From the project folder:</p>
+<pre><code>npm run build
+npm test
+npm run serve</code></pre>
+<p>Then open http://localhost:8000. You can also open <code>site/index.html</code> directly in a browser. The build and link checks run offline with Node. The source, templates, and tests live in the project folder. See the project README for the full project notes.</p>
 <p>The guide is licensed under the MIT License and is a project by Asdale Dynamics, LLC. Use it, adapt it, and make it fit your band.</p>
 </article>
   </main>

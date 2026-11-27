@@ -14,8 +14,10 @@ Contents:
 - `site/` — generated static HTML site with responsive styling, navigation, print styles, and a license page.
 - `site-src/` — landing page Markdown and the site stylesheet.
 - `scripts/build-site.js` — offline Markdown-to-HTML build using only Node's standard library.
-- `test/guide.test.js` — offline test suite for word counts, links, navigation, the license line, and unfinished markers.
-- `README.md`, `LICENSE`, `idea.md`, `package.json` — project docs, MIT license, quality-gate statement, and scripts.
+- `test/guide.test.js` — offline test suite for word counts, topic coverage, links, navigation, the license line, secrets, and unfinished markers.
+- `README.md` — expanded project overview with why it exists, what makes it different, the guide map, usage commands, verification, and license credit.
+- `site-src/index.md` — landing page with differentiators, the weekly admin loop, AI guardrails, voice guidance, and local run instructions.
+- `LICENSE`, `idea.md`, `package.json` — MIT license, quality-gate statement, and scripts.
 
 All examples are fictional. No secrets, API keys, personal data, or workflow files are included. The project is licensed under the MIT License with the exact line `Copyright (c) 2026 Asdale Dynamics, LLC`.
 
@@ -37,19 +39,24 @@ You can also open `site/index.html` directly. No install step is needed because 
 
 Verified on 2026-11-27 with Node v20.19.2 and Python 3.13.5.
 
-- `npm test` builds the site and passes all 9 tests:
+- `npm test` builds the site and passes all 13 tests:
   - Four core guides each contain at least 3,000 words.
   - Templates guide is at least 1,800 words with 20+ code fences.
+  - Core guides cover the promised topics: venue outreach, press kits, contracts, negotiation, rehearsal plans, set pacing, voice, and the no-AI-music guardrail.
+  - README and the site home link to every guide.
+  - No obvious secret or private-key patterns are present.
   - README contains a `## Usage` section with `npm run build`, `npm test`, and the explicit local server command.
   - LICENSE contains the exact copyright line and MIT warranty text.
   - All local Markdown links resolve.
   - All generated site links and anchors resolve.
   - Every generated page includes navigation, a main landmark, and the Asdale Dynamics, LLC credit.
+  - STATUS.md records what was built, how to run it, verification, and gaps.
   - No unfinished markers or workflow files are present.
   - All expected generated pages exist.
-- Word counts at verification: booking 5,385; press kit 4,083; contracts 4,707; rehearsal 4,253; templates 3,344.
+- Word counts at verification: booking 5,402; press kit 4,083; contracts 4,726; rehearsal 4,253; templates 3,344.
 - Generated site: 7 HTML pages plus `style.css`.
 - Build output: `Built 7 pages in site/`.
+- Local HTTP check: all 7 HTML pages and `style.css` returned HTTP 200.
 
 ## Known gaps
 

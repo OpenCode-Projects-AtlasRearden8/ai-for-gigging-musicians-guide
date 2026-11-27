@@ -6,6 +6,15 @@ It is a plain-English manual for using AI to handle the admin side of gigging wi
 
 > **The deal:** AI can help you draft the email, organize the press kit, explain a contract clause in plain English, and build a rehearsal plan. It cannot know your band, your audience, or your voice unless you give it facts. It should never invent credits, venues, guarantees, or songs. And it should never stand in for the music you actually play.
 
+## What makes this different
+
+- **Voice-first, not template-first.** Every prompt starts with your facts and a short voice bank, so the draft still sounds like your band.
+- **Local-first and offline.** No accounts, no tracking, no API keys, no subscriptions, and no network calls.
+- **No AI-generated music.** AI drafts admin only. The live show stays live.
+- **Built for the whole admin loop.** Outreach, press kit, contracts, rehearsals, and set pacing live in one place.
+- **Templates you can actually use.** Emails, scripts, worksheets, checklists, and a band AI use policy.
+- **Plain-English contract help.** Education and better questions, not legal advice.
+
 ## Start here
 
 Read the guide that matches the fire in front of you:
@@ -64,8 +73,16 @@ Paste that bank into every prompt. Then read the draft out loud. If you would no
 
 The contract chapter is education, not legal advice. It helps you spot the questions worth asking and gives you plain-English scripts for asking them. It does not replace a lawyer, and it does not tell you what your local law requires. When real money, liability, or exclusivity is on the line, get local advice.
 
-## How this project is built
+## Run this site locally
 
-This is a static site generated from Markdown in `docs/`. It has no accounts, no tracking, no API keys, and no external dependencies. The build and link checks run offline with Node. The source, templates, and tests live in the project folder. See the project README for the exact commands.
+This is a static site generated from Markdown in `docs/`. It has no accounts, no tracking, no API keys, and no external dependencies. From the project folder:
+
+```bash
+npm run build
+npm test
+npm run serve
+```
+
+Then open http://localhost:8000. You can also open `site/index.html` directly in a browser. The build and link checks run offline with Node. The source, templates, and tests live in the project folder. See the project README for the full project notes.
 
 The guide is licensed under the MIT License and is a project by Asdale Dynamics, LLC. Use it, adapt it, and make it fit your band.

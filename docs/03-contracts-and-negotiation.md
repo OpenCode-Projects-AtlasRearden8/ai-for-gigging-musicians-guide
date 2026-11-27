@@ -8,7 +8,7 @@ The goal is simple: fewer surprises, faster yeses, and a paper trail that protec
 
 ## What this chapter is and is not
 
-This chapter is a checklist and a set of scripts. It is not a contract template that you should sign without reading. It is not a substitute for insurance advice, tax advice, or legal advice. It is not a guarantee that a venue will behave well. It is a way to ask better questions before the gig, so the gig itself is about the music instead of a parking-lot argument about money.
+This chapter is a checklist and a set of scripts. It is not a contract template that you should sign without reading. It is not a substitute for insurance advice, tax advice, or legal advice. It is not a guarantee that a venue will behave well. It is a way to ask better questions before the gig, so the gig itself is about the music instead of a parking-lot argument about money. It also does not change the project's hard line: AI drafts admin, not AI-generated music for a live band.
 
 A good local agreement does not need to be long. One page can cover the essentials for a bar show. A wedding may need two or three pages. The length matters less than the clarity. If both sides can read it and answer "what happens if...?" without calling each other, it is doing its job.
 

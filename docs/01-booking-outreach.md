@@ -387,7 +387,7 @@ You are often handling other people's names, addresses, wedding dates, and contr
 
 The same goes for your own band. Do not put your personal phone number, home address, or private client list into a public prompt. Use stand-in labels in the prompt and fill in the real details in your own draft. If a tool asks for an account you do not want, use a different tool.
 
-And keep the line clear: AI drafts the admin. It does not write your music, generate your vocals, or replace the performance. A live cover band sells a live experience. Protect that.
+And keep the line clear: AI drafts the admin. It does not write your music, generate your vocals, or replace the performance. Do not use AI-generated music, vocals, or backing tracks and present them as your live show. A live cover band sells a live experience. Protect that.
 
 ## The 45-minute booking block
 

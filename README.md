@@ -4,6 +4,19 @@ A plain-English manual and template pack for local cover-band and wedding musici
 
 Built and maintained by **Asdale Dynamics, LLC**.
 
+## Why this exists
+
+Local bands rarely lose gigs because the music is bad. They lose them because one person is doing the booking, the promo, the contract reading, and the rehearsal planning between shifts. This manual turns that admin into a small weekly loop and gives you AI prompts that protect your voice instead of flattening it.
+
+## What makes it different
+
+- **Voice-first, not template-first.** Every prompt starts with your facts and a short voice bank, so the draft still sounds like your band.
+- **Local-first and offline.** No accounts, no tracking, no API keys, no subscriptions, and no network calls.
+- **No AI-generated music.** AI drafts admin only. The live show stays live.
+- **Built for the whole admin loop.** Outreach, press kit, contracts, rehearsals, and set pacing live in one place.
+- **Templates you can actually use.** Emails, scripts, worksheets, checklists, and a band AI use policy.
+- **Plain-English contract help.** Education and better questions, not legal advice.
+
 ## Who this is for
 
 You are the singer, guitarist, drummer, or bandleader who also runs the inbox. You book the rooms, send the follow-ups, make the one-page kit, read the venue agreement, and remind everyone what to rehearse. You do not have a manager, a publicist, or a booking agent. You have a day job and a band chat.
@@ -101,16 +114,21 @@ The project is verified offline with:
 npm test
 ```
 
-The test suite checks:
+The suite currently runs 13 offline checks:
 
 - Four core guides at 3,000+ words each.
 - A substantive templates guide with copy-paste blocks.
+- Core guides cover the promised topics: venue outreach, press kits, contracts, negotiation, rehearsal plans, set pacing, voice, and the no-AI-music guardrail.
+- README and the site home link to every guide.
+- No obvious secret or private-key patterns are present.
 - A README Usage section with the exact commands above.
 - The exact MIT copyright line for Asdale Dynamics, LLC.
 - Every local Markdown link resolves to a real file.
 - Every local site link resolves and every anchor exists.
 - Every generated page includes navigation and the LLC credit.
+- STATUS.md records what was built, how to run it, verification, and gaps.
 - No unfinished markers or workflow files.
+- All expected generated pages exist.
 
 See `STATUS.md` for the latest verification results and known gaps.
 
